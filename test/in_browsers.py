@@ -1,6 +1,7 @@
 """The real Firefox and Chromium, with a window: select text on a page, press Alt+Shift+K, open the menu, type in the small window.
 in_browsers.py firefox|chromium. The sound card is recorded by the workflow."""
 import glob
+import json
 import os
 import pathlib
 import subprocess
@@ -62,7 +63,7 @@ if kind == "firefox":
     from selenium import webdriver
 
     options = webdriver.FirefoxOptions()
-    options.set_preference("media.autoplay.default", 5)
+    options.set_preference("extensions.webextensions.uuids", json.dumps({"kanti-tts@kantiai.com": "11111111-2222-4333-8444-555555555555"}))
     d = webdriver.Firefox(options=options)
     d.set_window_position(0, 0)
     d.set_window_size(1200, 740)
@@ -71,10 +72,7 @@ if kind == "firefox":
 
     def popup():
         d.switch_to.new_window("tab")
-        d.set_context("chrome")
-        url = d.execute_script("return WebExtensionPolicy.getByID('kanti-tts@kantiai.com').getURL('popup.html')")
-        d.set_context("content")
-        d.get(url)
+        d.get("moz-extension://11111111-2222-4333-8444-555555555555/popup.html")
         d.execute_script("document.getElementById('text').value='Turn left at the next street.'")
         mark("window")
         d.find_element("id", "speak").click()
