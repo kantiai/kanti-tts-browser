@@ -10,12 +10,12 @@ A small English voice for Firefox, Chrome and Edge. It speaks offline, and your 
 
 **Chrome, Edge, Brave, Opera**
 
-1. Download `kanti-tts-chrome-edge-1.0.2.zip` from the [latest release](https://github.com/kantiai/kanti-tts-browser/releases/latest) and unpack it.
+1. Download `kanti-tts-chrome-edge-1.0.3.zip` from the [latest release](https://github.com/kantiai/kanti-tts-browser/releases/latest) and unpack it.
 2. Open `chrome://extensions`, turn on **Developer mode**, press **Load unpacked** and choose the folder.
 
 **Firefox**
 
-1. Download `kanti-tts-firefox-1.0.2.xpi` from the same page.
+1. Download `kanti-tts-firefox-1.0.3.xpi` from the same page.
 2. Open `about:debugging#/runtime/this-firefox`, press **Load Temporary Add-on** and pick the file. It stays until you close Firefox.
 
 Then select text on any page and press `Alt+Shift+K`, or right-click and choose **Read with Kanti Tiny**.

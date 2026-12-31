@@ -34,8 +34,8 @@ async function main() {
 
   // Verify both packaged archives and manifests
   for (const [pkgFile, req] of [
-    ["dist/kanti-tts-chrome-edge-1.0.2.zip", ["manifest.json", "background.js", "offscreen.html", "speaker.js", "wasm/kanti.wasm", "icons/icon-128.png", "LICENSE", "NOTICE", "CMUDICT-LICENSE"]],
-    ["dist/kanti-tts-firefox-1.0.2.xpi", ["manifest.json", "background-firefox.js", "speaker.js", "wasm/kanti.wasm", "icons/icon-128.png", "LICENSE", "NOTICE", "CMUDICT-LICENSE"]],
+    ["dist/kanti-tts-chrome-edge-1.0.3.zip", ["manifest.json", "background.js", "offscreen.html", "speaker.js", "wasm/kanti.wasm", "icons/icon-128.png", "LICENSE", "NOTICE", "CMUDICT-LICENSE"]],
+    ["dist/kanti-tts-firefox-1.0.3.xpi", ["manifest.json", "background-firefox.js", "speaker.js", "wasm/kanti.wasm", "icons/icon-128.png", "LICENSE", "NOTICE", "CMUDICT-LICENSE"]],
   ]) {
     const full = path.join(__dirname, "..", pkgFile);
     assert.ok(fs.existsSync(full), `Missing ${pkgFile}`);

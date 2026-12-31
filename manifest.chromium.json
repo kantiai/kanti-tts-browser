@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Kanti Tiny - Offline Text to Speech",
   "short_name": "Kanti Tiny",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A small English voice that speaks offline, 254 KB. Select text on a page and hear it. No account, no API key.",
   "icons": {
     "16": "icons/icon-16.png",

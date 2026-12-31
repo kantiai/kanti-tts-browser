@@ -7,7 +7,7 @@ const AHEAD_SECONDS = 15;
 function pieces(text) {
   const out = [];
   for (const line of String(text || "").split(/\n+/)) {
-    for (let s of line.replace(/\s+/g, " ").trim().split(/(?<=[.!?]["')\]\u201d\u2019]?) (?=["'(\u201c\u2018]?[\p{Lu}\p{N}])/u)) {
+    for (let s of line.replace(/\s+/g, " ").trim().split(/(?<=[.!?]["')\]\u201d\u2019]?)(?<!\b(?:Mr|Mrs|Ms|Dr|Prof|St|Mt|Rev|[A-Z])\.) (?=["'(\u201c\u2018]?[\p{Lu}\p{N}])/u)) {
       while (s.length > LONGEST) {
         const cut = s.lastIndexOf(" ", LONGEST);
         out.push(s.slice(0, cut > 0 ? cut : LONGEST));

@@ -34,7 +34,7 @@ function buildTarget(name, manifestFile, outExt, extraFiles) {
     fs.copyFileSync(path.join(dir, "src", f), path.join(stage, f));
   }
 
-  const outPath = path.join(dir, "dist", `kanti-tts-${name}-1.0.2.${outExt}`);
+  const outPath = path.join(dir, "dist", `kanti-tts-${name}-1.0.3.${outExt}`);
   fs.rmSync(outPath, { force: true });
   execFileSync("zip", ["-rq", outPath, "."], { cwd: stage, stdio: "inherit" });
   console.log(`Built ${path.relative(repoRoot, outPath)} (${fs.statSync(outPath).size} bytes)`);
