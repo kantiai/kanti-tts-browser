@@ -63,6 +63,7 @@ if kind == "firefox":
     from selenium import webdriver
 
     options = webdriver.FirefoxOptions()
+    options.add_argument("-remote-allow-system-access")
     options.set_preference("extensions.webextensions.uuids", json.dumps({"kanti-tts@kantiai.com": "11111111-2222-4333-8444-555555555555"}))
     d = webdriver.Firefox(options=options)
     d.set_window_position(0, 0)
@@ -71,8 +72,13 @@ if kind == "firefox":
     d.get(page_file.as_uri())
 
     def popup():
-        d.switch_to.new_window("tab")
-        d.get("moz-extension://11111111-2222-4333-8444-555555555555/popup.html")
+        # Only Firefox itself may open an extension's page, so ask it from its own side.
+        old = set(d.window_handles)
+        with d.context(d.CONTEXT_CHROME):
+            d.execute_script("""gBrowser.selectedTab = gBrowser.addTab(arguments[0], { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() })""",
+                             "moz-extension://11111111-2222-4333-8444-555555555555/popup.html")
+        time.sleep(2)
+        d.switch_to.window((set(d.window_handles) - old).pop())
         d.execute_script("document.getElementById('text').value='Turn left at the next street.'")
         mark("window")
         d.find_element("id", "speak").click()
