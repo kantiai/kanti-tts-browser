@@ -21,6 +21,18 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "${{ matrix.browser }}", path: "out/*\ndist/*" }
+  safari: # Apple's own converter, then a build. The store for Safari is the App Store.
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node build.js
+          xcrun safari-web-extension-converter build/firefox --project-location safari --app-name "Kanti Voice for Safari" --bundle-identifier com.kantiai.safari --swift --no-open --no-prompt --macos-only
+          P=$(find safari -name "*.xcodeproj" | head -1); xcodebuild -project "$P" -alltargets -configuration Release CODE_SIGN_IDENTITY=- build SYMROOT=$PWD/b > b.log 2>&1 || { grep error b.log | head; exit 1; }
+          codesign -dv b/Release/*.app; mkdir out; tar czf out/safari-project.tgz safari
+      - uses: actions/upload-artifact@v4
+        with: { name: safari, path: out }
   release: # The files that the tests above have just used.
     if: github.ref_type == 'tag'
     needs: test
