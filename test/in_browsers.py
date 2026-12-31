@@ -63,9 +63,8 @@ if kind == "firefox":
     from selenium import webdriver
 
     options = webdriver.FirefoxOptions()
-    options.add_argument("-remote-allow-system-access")
     options.set_preference("extensions.webextensions.uuids", json.dumps({"kanti-tts@kantiai.com": "11111111-2222-4333-8444-555555555555"}))
-    d = webdriver.Firefox(options=options)
+    d = webdriver.Firefox(options=options, service=webdriver.FirefoxService(service_args=["--allow-system-access"]))
     d.set_window_position(0, 0)
     d.set_window_size(1200, 740)
     d.install_addon(glob.glob(str(top / "dist/*.xpi"))[0], temporary=True)
