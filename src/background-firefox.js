@@ -4,7 +4,13 @@
 const api = typeof browser !== "undefined" ? browser : chrome;
 const MENU_ID = "kanti-read-selection";
 const speaker = createSpeaker(api.runtime.getURL("worker.js"));
-const speakText = speaker.speak;
+// Firefox stops this script after 30 quiet seconds, also in the middle of a sentence. An alarm keeps it awake.
+const speakText = async (text) => {
+  const answer = await speaker.speak(text);
+  if (answer.ok) api.alarms.create("speaking", { periodInMinutes: 0.3 });
+  return answer;
+};
+api.alarms.onAlarm.addListener(() => { if (!speaker.busy()) api.alarms.clear("speaking"); });
 const stopAudio = speaker.stop;
 
 api.runtime.onInstalled.addListener(() => {

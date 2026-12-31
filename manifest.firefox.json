@@ -33,7 +33,8 @@
   "permissions": [
     "contextMenus",
     "activeTab",
-    "scripting"
+    "scripting",
+    "alarms"
   ],
   "background": {
     "scripts": ["speaker.js", "background-firefox.js"]
