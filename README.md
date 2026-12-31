@@ -1,31 +1,46 @@
-# Kanti Tiny for Chrome and Edge
-
-Select text on a page and hear it. A small English voice that speaks offline, 254 KB.
-
-**[Hear it](https://kantiai.com/?utm_source=chrome&utm_medium=listing)**: type a sentence and listen.
+# Select text on any page. Hear it.
 
 ![Selected text being read aloud](preview.png)
 
-## Quick start
+A small English voice for Firefox, Chrome and Edge. It speaks offline, and your pages stay yours.
 
-1. Download `kanti-tts-chrome-edge-1.0.1.zip` from the [latest release](https://github.com/kantiai/kanti-tts-browser/releases/latest) and unpack it.
+**[Hear it](https://kantiai.com/?utm_source=browser-extension&utm_medium=listing)**: type a sentence and listen.
+
+## Start
+
+**Chrome, Edge, Brave, Opera**
+
+1. Download `kanti-tts-chrome-edge-1.0.2.zip` from the [latest release](https://github.com/kantiai/kanti-tts-browser/releases/latest) and unpack it.
 2. Open `chrome://extensions`, turn on **Developer mode**, press **Load unpacked** and choose the folder.
-3. Select text on any page and press `Alt+Shift+K`, or right-click and choose **Read with Kanti Tiny**.
 
-The toolbar button opens a small window where you can type a line, hear it, and save it as a WAV file.
+**Firefox**
+
+1. Download `kanti-tts-firefox-1.0.2.xpi` from the same page.
+2. Open `about:debugging#/runtime/this-firefox`, press **Load Temporary Add-on** and pick the file. It stays until you close Firefox.
+
+Then select text on any page and press `Alt+Shift+K`, or right-click and choose **Read with Kanti Tiny**.
+
+The toolbar button opens a small window. Type a line there, hear it, and save it as a WAV file.
 
 ![The small window](popup.png)
 
-## Your pages stay yours
+## Good to know
 
-The voice is inside the extension. It makes no network requests, and it can read a page only after you ask it to.
+- The first words come at once, also for a long article.
+- The voice is inside the extension: 254 KB. No account, no key, no network requests.
+- It can read a page only after you ask it to.
+- English. Good for long articles, proofreading and tired eyes.
 
-English only. Good for long articles, proofreading and accessibility.
+## How it is tested
 
-## What we ran
+Every change runs in the real Firefox and in Chromium with a window: the keys are pressed, the menu is opened, and the sound card is recorded. [test/in_browsers.py](test/in_browsers.py)
 
-Chromium 156: typing a line, stop, saving a WAV file, an empty text, and the call that the menu uses, with no errors and no requests to any host. The voice matches the reference on 50 of 50 sentences. A Firefox version is in [kanti-sdk](https://github.com/kantiai/kanti-sdk/tree/main/addons/browser-extension).
+## Build
 
-A voice made for your product: https://kantiai.com/for-products/
+```sh
+node build.js && node test/proof.js
+```
+
+A voice made for your product: [kantiai.com/for-products](https://kantiai.com/for-products/)
 
 Apache-2.0. See `NOTICE` and `CMUDICT-LICENSE`.

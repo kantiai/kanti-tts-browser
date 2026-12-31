@@ -1,0 +1,33 @@
+name: Test in the real browsers
+on:
+  push: { paths-ignore: ["*.md", "*.png"] }
+  workflow_dispatch:
+jobs:
+  test:
+    strategy: { matrix: { browser: [firefox, chromium] }, fail-fast: false }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node build.js; node test/proof.js; npx -y web-ext@latest lint -s build/firefox || true
+          sudo apt-get update -qq; sudo apt-get install -y -qq xvfb openbox xdotool imagemagick pulseaudio pulseaudio-utils > /dev/null
+          pip install -q selenium playwright; [ ${{ matrix.browser }} = firefox ] || python -m playwright install --with-deps chromium > /dev/null
+          pulseaudio --start --exit-idle-time=-1; pactl load-module module-null-sink sink_name=out rate=24000 channels=1 format=s16le; pactl set-default-sink out
+          export DISPLAY=:9; Xvfb :9 -screen 0 1200x740x24 > /dev/null 2>&1 & sleep 2; export DISPLAY=:9; openbox > /dev/null 2>&1 & sleep 1
+          parec --latency-msec=30 -d out.monitor --raw --format=s16le --rate=24000 --channels=1 > a.raw & R=$!; export BEGAN=$(date +%s.%N)
+          firefox --version; python test/in_browsers.py ${{ matrix.browser }}; kill $R
+          python test/check_sound.py a.raw out/${{ matrix.browser }}.times
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.browser }}", path: "out/*\ndist/*" }
+  release: # The files that the tests above have just used.
+    if: github.ref_type == 'tag'
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: firefox, path: files }
+      - run: gh release create $GITHUB_REF_NAME files/dist/* --repo $GITHUB_REPOSITORY --title "Kanti Tiny for Firefox, Chrome and Edge" --notes "Long texts now start at once. How to install each file is on https://github.com/$GITHUB_REPOSITORY"
+        env: { GH_TOKEN: "${{ github.token }}" }

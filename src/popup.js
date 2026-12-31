@@ -51,13 +51,12 @@ document.getElementById("speak").addEventListener("click", async () => {
   const text = textEl.value.trim();
   if (!text) { statusEl.textContent = "Enter or select text first."; return; }
   stopAudio();
-  statusEl.textContent = "Synthesizing...";
+  statusEl.textContent = "One moment...";
   try {
     if (api && api.runtime && api.runtime.sendMessage) {
       const res = await api.runtime.sendMessage({ target: "background", action: "speak", text });
       if (res && res.ok) {
-        const secs = res.sampleCount ? (res.sampleCount / (res.sampleRate || 24000)).toFixed(2) : "";
-        statusEl.textContent = secs ? `Speaking (${secs} s)...` : "Speaking...";
+        statusEl.textContent = "Speaking...";
         return;
       }
       if (res && res.error) throw new Error(res.error);
@@ -94,7 +93,7 @@ document.getElementById("stop").addEventListener("click", async () => {
 document.getElementById("wav").addEventListener("click", async () => {
   const text = textEl.value.trim();
   if (!text) { statusEl.textContent = "Enter or select text first."; return; }
-  statusEl.textContent = "Generating WAV...";
+  statusEl.textContent = "One moment...";
   try {
     const res = await callWorker(text, true);
     const blob = new Blob([res.wav], { type: "audio/wav" });

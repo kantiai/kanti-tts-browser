@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Kanti Tiny - Offline Text to Speech",
+  "short_name": "Kanti Tiny",
+  "version": "1.0.2",
+  "description": "A small English voice that speaks offline, 254 KB. Select text on a page and hear it. No account, no API key.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Kanti Tiny",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "read-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      },
+      "description": "Read selected text aloud with Kanti Tiny"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
