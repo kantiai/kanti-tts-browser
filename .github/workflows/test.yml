@@ -41,5 +41,5 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { name: firefox, path: files }
-      - run: gh release create $GITHUB_REF_NAME files/dist/* --repo $GITHUB_REPOSITORY --title "Kanti Tiny for Firefox, Chrome and Edge" --notes "Much faster in today's browsers, and dates, times, prices, units and web addresses are read better. How to install each file is on https://github.com/$GITHUB_REPOSITORY"
+      - run: gh release create $GITHUB_REF_NAME files/dist/* --repo $GITHUB_REPOSITORY --title "Kanti Tiny for Firefox, Chrome and Edge" --notes "Ranges, timers, page counts and fractions are read right. How to install each file is on https://github.com/$GITHUB_REPOSITORY"
         env: { GH_TOKEN: "${{ github.token }}" }
