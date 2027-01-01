@@ -1,11 +1,14 @@
 /* Web Worker running Kanti Tiny WebAssembly off the browser UI thread. */
 importScripts("kanti-core.js");
 
+// Two builds of the same voice. The faster one needs vector instructions, and this asks the browser for them.
+const FAST = WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,7,1,96,2,123,123,1,123,3,2,1,0,10,11,1,9,0,32,0,32,1,253,186,1,11]));
+
 let enginePromise = null;
 
 function getEngine() {
   if (!enginePromise) {
-    const url = new URL("wasm/kanti.wasm", self.location.href).href;
+    const url = new URL(FAST ? "wasm/kanti-simd.wasm" : "wasm/kanti.wasm", self.location.href).href;
     enginePromise = fetch(url)
       .then((r) => r.arrayBuffer())
       .then((buf) => self.KantiCore.KantiExtensionEngine.fromBytes(buf));
